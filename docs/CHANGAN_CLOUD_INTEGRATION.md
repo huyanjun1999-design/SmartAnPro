@@ -1,0 +1,42 @@
+# Changan cloud integration research
+
+Status: research scaffold only. This document does not claim that SmartAnPro is connected to a vehicle.
+
+## Target vehicle
+
+- 2024 third-generation Changan CS75 PLUS, 1.5T.
+- The owner confirms the official SmartAn app can still sign in and display the vehicle.
+- Compatibility with the community implementation below is **not verified** for this model/year/trim.
+
+## Evidence and limits
+
+The community project [weda0511/ha-changan](https://github.com/weda0511/ha-changan) documents a China-market Changan cloud integration. Its README explicitly says its real-vehicle validation is for the **2018 CS75 (s301-18)** and asks users to verify other models' vehicle fields and assets. Its documentation describes:
+
+- Gateway: `m.iov.changan.com.cn`
+- App identifier used by that integration: `CHANGAN`
+- Vehicle detail and data endpoints under `/app2/api/*`
+- A cloud command submission followed by polling for the final vehicle-side result
+- Reauthentication by SMS when the session expires
+
+These are community reverse-engineering findings, not a published guarantee or supported API contract from Changan. The official Changan developer portal describes the Connect X ecosystem and SDK/API resources, but public materials reviewed so far do not establish that it grants this app remote-vehicle-control access for this CS75 PLUS.
+
+## Integration plan
+
+1. Keep the current SmartAnPro UI separate from the cloud transport layer.
+2. Implement a **read-only** authenticated session first, using only the owner's own official account and normal verification flow.
+3. Confirm the returned vehicle identity matches the owner's 2024 third-generation CS75 PLUS before displaying any live data.
+4. Compare a small set of read-only fields against the official app (odometer, fuel/range, tyre pressures, door/lock state, last-update time).
+5. Only after model compatibility and permission are confirmed, evaluate each remote-control capability individually. Never report a command as successful merely because the cloud accepted it; require a confirmed final vehicle-side status.
+6. Store credentials/tokens only in Android's secure storage; never log or ask the owner to paste passwords, SMS codes, control PINs, or tokens into chat.
+
+## Not yet implemented / verified
+
+- No live login from SmartAnPro.
+- No confirmed vehicle ID or model code for this specific vehicle.
+- No confirmed data-field mapping for the 2024 third-generation CS75 PLUS 1.5T.
+- No real remote-control command has been tested from SmartAnPro.
+- No APK produced from this branch should be described as vehicle-control capable until the above checks pass.
+
+## Safety boundary
+
+Use the official app and account authorization. Do not bypass authentication, defeat signatures, replay captured control requests, or circumvent vehicle security checks. Remote start and other physical actions require additional safety review and explicit confirmation in the app.
