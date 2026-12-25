@@ -55,3 +55,14 @@ The existing build workflow overwrites `MainActivity.kt` with a temporary bridge
 ## Safety boundary
 
 Use the official app and account authorization. Do not bypass authentication, defeat signatures, replay captured control requests, or circumvent vehicle security checks. Remote start and other physical actions require additional safety review and explicit confirmation in the app.
+
+
+## Additional public-source findings (2026-12-25)
+
+- Changan's official developer portal describes Connect X as an ecosystem for vehicle-side/cloud-side services, scenario orchestration, digital-twin capabilities, SDKs, and APIs. The public overview does **not** establish that a third-party Android app can obtain the same remote lock/unlock privileges as the owner's SmartAn app. See [Changan Developer Platform overview](https://open.sda.changan.com.cn/docCenter?documentNodeId=1930458723576033282&marketCode=documentCenter).
+- Public specification listings for some 2024 third-generation CS75 PLUS 1.5T trims describe connected-car features and mobile-app remote functions such as door/window control, vehicle status, and location. These listings support that the vehicle family/trim may have connected services, but they do not document an API, account authorization method, or compatibility with a third-party client. See [ZOL 2024 third-generation 1.5T trim specifications](https://detail.zol.com.cn/1992/1991133/param.shtml) and [Dongchedi 2024 third-generation Champion Edition 1.5T specifications](https://www.dongchedi.com/auto/params-carIds-99427).
+- A Changan ecosystem article describes Connect X and service APIs, but its scope is the vehicle software/connected-device ecosystem; it is not evidence of a public consumer remote-control API for this target vehicle. See [Gasgoo report on Changan Connect X](https://auto.gasgoo.com/news/202309/6I70360273C107.shtml).
+
+### Updated conclusion
+
+The vehicle's connected functions are plausible and the owner has independently confirmed the official app can lock/unlock it. However, public sources do not provide enough information to implement a safe third-party cloud client. The next technical prerequisite remains a legitimate, documented integration path or explicit authorization from Changan, plus read-only validation against this exact vehicle. Do not infer endpoint compatibility from the presence of app remote-control features.
