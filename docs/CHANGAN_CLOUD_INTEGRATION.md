@@ -66,3 +66,14 @@ Use the official app and account authorization. Do not bypass authentication, de
 ### Updated conclusion
 
 The vehicle's connected functions are plausible and the owner has independently confirmed the official app can lock/unlock it. However, public sources do not provide enough information to implement a safe third-party cloud client. The next technical prerequisite remains a legitimate, documented integration path or explicit authorization from Changan, plus read-only validation against this exact vehicle. Do not infer endpoint compatibility from the presence of app remote-control features.
+
+
+## PCAP hostname triage
+
+The owner's earlier PCAP notes included `incallapi.changan.com.cn` and `api.mr-mao.cn`. Public search results identify `incallapi.changan.com.cn` in connection with Changan's "智慧云控"/InCall service ecosystem. A separate public article by the operator of `mr-mao.cn` describes unrelated notification APIs, so the mere presence of `api.mr-mao.cn` in DNS/traffic does not establish that it is a Changan vehicle-control API. Treat both hostnames as traffic clues only; TLS traffic metadata alone does not reveal request paths, payloads, or authorization semantics.
+
+A recently indexed community Changan integration page also describes model-specific cloud data and assets, including an `s301-18` model package. This reinforces that model-code mapping matters; it does not prove that the target 2024 third-generation CS75 PLUS uses the same model code or that every listed operation works on it. See [community Changan integration documentation](https://www.hass.wiki/plugins/changan).
+
+## Next validation target
+
+Before implementing any network client, identify the exact model/series code returned for this owner's vehicle through a legitimate, read-only session, and compare the fields with the official app. Do not assume `s301-18` applies to this vehicle.
