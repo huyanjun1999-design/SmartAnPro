@@ -37,6 +37,21 @@ These are community reverse-engineering findings, not a published guarantee or s
 - No real remote-control command has been tested from SmartAnPro.
 - No APK produced from this branch should be described as vehicle-control capable until the above checks pass.
 
+
+## Control security PIN requirement
+
+The owner confirms that the official app requires an additional security password/PIN for remote lock and unlock. SmartAnPro must therefore:
+
+- Present a secure PIN-entry step only after the user explicitly selects a remote-control action.
+- Never request the PIN in chat, store it in source code, print it to logs, or send it to analytics.
+- Prefer in-memory handling for a single operation; if the verified official protocol requires persistence, use Android Keystore-backed encrypted storage and provide a clear option to remove it.
+- Use only the official account/session and the vehicle's supported verification flow. Do not bypass PIN checks or imitate a successful response.
+- Display a distinct pending state and wait for a final vehicle-side result before showing success.
+
+## Current build caveat
+
+The existing build workflow overwrites `MainActivity.kt` with a temporary bridge whose `authenticate()` method unconditionally calls `uiAuthResult(true, ...)`. That is a UI stub, not real PIN verification or cloud authentication. It must not be treated as proof that a control action was authorized or executed. Replace it only after the UI callback contract and the legitimate authentication flow are confirmed.
+
 ## Safety boundary
 
 Use the official app and account authorization. Do not bypass authentication, defeat signatures, replay captured control requests, or circumvent vehicle security checks. Remote start and other physical actions require additional safety review and explicit confirmation in the app.
