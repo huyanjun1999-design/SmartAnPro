@@ -128,3 +128,19 @@ A community-maintained Home Assistant integration currently documents model-spec
 ## Current permission statement
 
 The owner's consent authorizes development work on this project and use of information the owner deliberately provides. It does not itself authenticate SmartAnPro to Changan's servers, grant developer/partner API access, or authorize us to extract credentials from the official app. No account password, SMS code, VIN, token, cookie, or control PIN should be requested in chat. Any future integration must use an official documented authorization path and the owner's own consent within that path.
+
+## Resolution attempt: official service scope verified (2026-12-25)
+
+The official developer portal public overview and homepage were rechecked. They describe Connect X as an ecosystem for vehicle-side services, cockpit themes, scenes, devices, SDK downloads and APIs. The public material does not identify a third-party consumer-cloud endpoint or a supported API product for remotely controlling a privately owned 2024 CS75 PLUS. The portal's API library menu is not itself proof that the SmartAn/智慧云控 account service is exposed to third-party apps. Sources: [official document center](https://open.sda.changan.com.cn/docCenter?documentNodeId=1930458723576033282&marketCode=documentCenter), [official portal homepage](https://open.sda.changan.com.cn/).
+
+The official 智慧云控 privacy policy independently confirms that the consumer app's remote lock, air-conditioning, vehicle-finding and sunroof functions require vehicle addition and owner authentication; remote lock requires an identity verification step. This establishes that the owner has an official protected service, but not that an unrelated app can call it. Source: [official 智慧云控 privacy policy](https://iov.changan.com.cn/wiki/thread/view?tid=1266007975513829376).
+
+### Current blocker and exact request to Changan
+
+The remaining blocker is not missing Android code. It is the absence of a documented, authorized third-party API entitlement for this vehicle/account. The official developer portal login is a personal phone/SMS or Topspace QR flow. The assistant cannot complete that identity challenge or accept the owner's SMS code, nor should credentials be pasted into chat.
+
+Request for Changan developer support:
+
+> 本人是2024款第三代长安CS75 PLUS 1.5T车主，已在官方智慧云控App完成车辆绑定及车主认证，并可正常远程锁车/解锁。现希望开发个人使用的Android客户端。请确认是否存在面向车主个人开发者的官方车辆云服务API/SDK，可在车主明确授权及保留原有控车密码二次验证的前提下，读取本车状态并执行远程闭锁/解锁？如有，请提供适用车型/年款清单、申请入口、授权流程、接口文档和测试环境；如无，请明确说明目前仅限官方App使用。
+
+Until Changan supplies a documented API and grants access, do not implement calls against undocumented /app2/api/* endpoints, reuse official-app tokens/cookies, replay captured traffic, or claim control capability. This is a hard external authorization dependency, not something a user saying I authorize you can override.
