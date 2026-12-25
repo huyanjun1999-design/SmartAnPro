@@ -22,44 +22,88 @@ jobs:
           unzip -q 智能小安Pro_GitHub构建版_v3_修复Java目标.zip -d /tmp/smartan
           cp -a /tmp/smartan/. .
 
-      - name: Remove biometric prompt (user requested no fingerprint)
+      - name: Apply safe Android shell (no fingerprint, no fake vehicle commands)
         run: |
           cat > app/src/main/java/com/smartan/pro/MainActivity.kt <<'EOF'
           package com.smartan.pro
 
           import android.os.Bundle
-          import android.webkit.JavascriptInterface
           import android.webkit.WebChromeClient
           import android.webkit.WebView
           import android.webkit.WebViewClient
           import androidx.activity.ComponentActivity
-          import org.json.JSONObject
 
           class MainActivity : ComponentActivity() {
-              private lateinit var web: WebView
-
               override fun onCreate(savedInstanceState: Bundle?) {
                   super.onCreate(savedInstanceState)
-                  web = WebView(this)
+                  val web = WebView(this)
                   web.settings.javaScriptEnabled = true
                   web.settings.domStorageEnabled = true
                   web.webViewClient = WebViewClient()
                   web.webChromeClient = WebChromeClient()
-                  web.addJavascriptInterface(Bridge(), "NativeApp")
                   setContentView(web)
                   web.loadUrl("file:///android_asset/index.html")
               }
+          }
+          EOF
+          cat > app/build.gradle.kts <<'EOF'
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+          }
 
-              inner class Bridge {
-                  @JavascriptInterface
-                  fun authenticate(action: String) {
-                      runOnUiThread {
-                          val safeAction = JSONObject.quote(action)
-                          web.evaluateJavascript("uiAuthResult(true, $safeAction)", null)
-                      }
-                  }
+          android {
+              namespace = "com.smartan.pro"
+              compileSdk = 35
+              defaultConfig {
+                  applicationId = "com.smartan.pro"
+                  minSdk = 26
+                  targetSdk = 35
+                  versionCode = 2
+                  versionName = "1.1"
+              }
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
               }
           }
+
+          dependencies {
+              implementation("androidx.activity:activity-ktx:1.10.0")
+              implementation("androidx.core:core-ktx:1.15.0")
+          }
+          EOF
+          cat > app/src/main/assets/index.html <<'EOF'
+          <!doctype html>
+          <html lang="zh-CN">
+          <head>
+          <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+          <meta name="theme-color" content="#070b16"><title>智能小安 Pro</title>
+          <style>
+          :root{--c:#22e6ff;--p:#ff3bc8;--bg:#070b16;--panel:#101a2c}
+          *{box-sizing:border-box}body{margin:0;padding:20px 16px 30px;background:radial-gradient(ellipse at 50% -15%,#163451 0,#070b16 60%);color:#e9faff;font-family:system-ui,sans-serif}
+          header{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}.brand{font-weight:900;letter-spacing:2px}.brand small{display:block;color:#7893a8;font-size:10px;letter-spacing:3px;margin-top:4px}.pill{border:1px solid #35566d;border-radius:30px;padding:7px 10px;color:#9ab5c7;font-size:10px}
+          h1{font-size:24px;margin:8px 0}.sub{color:#7893a8;font-size:12px}.vehicle{margin:22px 0 14px;padding:20px 16px;border:1px solid #21415a;border-radius:20px;background:linear-gradient(145deg,#12243a,#0a1120);box-shadow:0 0 28px #0a9ec51c}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--c)}.car{font-size:62px;text-align:center;margin:20px 0 12px;filter:drop-shadow(0 0 12px #20dfff66)}.status{text-align:center;color:#ffcf78;font-size:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:var(--panel);border:1px solid #243a50;border-radius:15px;padding:14px}.tile small{color:#7c9aaf;font-size:11px}.value{font-size:22px;font-weight:800;margin-top:7px}.unit{font-size:11px;color:#7c9aaf;margin-left:4px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.btn{border:1px solid #1c8da7;background:linear-gradient(120deg,#12334a,#151735);border-radius:14px;color:#eafcff;padding:16px 8px;font-weight:800;letter-spacing:1px}.btn.pink{border-color:#a33388}.btn.wide{width:100%;margin-top:10px;background:#101a2c;border-color:#33445a}.notice{font-size:11px;color:#9aafbd;line-height:1.7;margin-top:18px;padding:12px;border-left:2px solid #ffcf78;background:#111a27}.line{height:1px;background:#24364b;margin:18px 0}
+          </style></head><body>
+          <header><div class="brand">SMART AN<span style="color:var(--c)">·</span>PRO<small>CYBER CONTROL SYSTEM</small></div><div class="pill">BUILD 1.1</div></header>
+          <h1>车辆控制中心</h1><div class="sub">2024 长安 CS75 PLUS · 1.5T</div>
+          <section class="vehicle"><div class="eyebrow">VEHICLE STATUS</div><div class="car">🚘</div><div class="status" id="status">尚未连接长安车辆云服务</div></section>
+          <div class="grid">
+          <div class="tile"><small>车辆门锁</small><div class="value">--</div></div>
+          <div class="tile"><small>累计里程</small><div class="value">--<span class="unit">km</span></div></div>
+          <div class="tile"><small>剩余油量</small><div class="value">--<span class="unit">%</span></div></div>
+          <div class="tile"><small>胎压数据</small><div class="value">--<span class="unit">kPa</span></div></div>
+          </div>
+          <div class="actions"><button class="btn" onclick="blocked('解锁')">解锁车辆</button><button class="btn pink" onclick="blocked('闭锁')">闭锁车辆</button></div>
+          <button class="btn wide" onclick="blocked('寻车/闪灯/鸣笛')">寻车 / 闪灯 / 鸣笛</button>
+          <div class="line"></div>
+          <div class="notice" id="notice">当前版本已移除指纹验证和“验证成功”的假逻辑。长安官方车辆云服务尚未完成授权接入，因此控车按钮不会发送任何指令，也不会要求你输入控车 PIN。接通并验证官方接口后，再加入 PIN 二次确认和车辆执行回执。</div>
+          <script>
+          function blocked(action){document.getElementById('status').textContent=action+'功能暂不可用';document.getElementById('notice').textContent='未连接官方车辆云服务：本次'+action+'操作没有发送到车辆。为保护车辆安全，当前不会收集控车 PIN，也不会显示虚假的执行成功。'}
+          </script></body></html>
           EOF
 
       - name: Set up Java
