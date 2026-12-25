@@ -115,3 +115,16 @@ The likely model-family code C928 is a research clue only. No official, publicly
 
 - Changan's published Topspace/智慧云控 privacy contact page lists customer-service hotline **951999**. This is a general customer-service route, not a verified developer API support line. If the developer portal's support community does not expose a technical contact, ask the hotline to route the inquiry to the Connect X / developer-platform team. Do not send VIN, ID photos, account passwords, SMS codes, or control PINs through an unverified channel. See [Changan published contact details](https://cdnsrc.sda.changan.com.cn/content-center-api/static/rt/1734846618881409025).
 - Ask one narrow question first: whether a privately owned 2024 third-generation CS75 PLUS 1.5T can be authorized for a third-party Android app to read vehicle status and issue remote lock/unlock commands through a documented API/SDK; if yes, request the official onboarding, model compatibility, owner-consent, and security-PIN requirements in writing.
+
+
+## Official privacy-policy confirmation of vehicle-control entitlement (2026-12-25)
+
+The official 智慧云控 privacy policy confirms that the consumer service supports remote vehicle functions such as locks, air conditioning, vehicle finding and sunroof, and states that users must add their vehicle and complete owner authentication before using connected-vehicle services. It also says remote lock use requires identity verification, with static password or fingerprint as available methods. The owner of this project has specified that their own official app uses an additional control PIN; SmartAnPro must preserve that verification requirement and must not replace it with a fake success callback. Source: [official 智慧云控 privacy policy](https://iov.changan.com.cn/wiki/thread/view?tid=1266007975513829376).
+
+This confirms that the official consumer app has a protected remote-control entitlement, but it still does not publish a supported third-party API contract or grant this independent app access. The Connect X developer portal is a separate vehicle-side ecosystem and must not be confused with authorization to use the consumer cloud-control service.
+
+A community-maintained Home Assistant integration currently documents model-specific behavior and protocol observations. These are reverse-engineering notes, not a Changan-supported SDK/API or authorization grant. They are not to be copied into SmartAnPro as a shortcut around official login, device risk checks, owner binding, or control-PIN verification. Use them only as evidence that compatibility and final vehicle-side command status are model-specific and require explicit validation.
+
+## Current permission statement
+
+The owner's consent authorizes development work on this project and use of information the owner deliberately provides. It does not itself authenticate SmartAnPro to Changan's servers, grant developer/partner API access, or authorize us to extract credentials from the official app. No account password, SMS code, VIN, token, cookie, or control PIN should be requested in chat. Any future integration must use an official documented authorization path and the owner's own consent within that path.
