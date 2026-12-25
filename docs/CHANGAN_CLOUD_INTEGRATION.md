@@ -109,3 +109,9 @@ The likely model-family code C928 is a research clue only. No official, publicly
 - Practical next gate: the owner can sign in to the official developer portal personally, then inspect whether the API library/SDK catalog contains a vehicle-cloud service explicitly covering the CS75 PLUS model family and owner-authorized remote commands. Do not share the SMS code or portal credentials in chat. If no such service/package is listed, ask Changan developer support for written confirmation and the correct partner/owner authorization process.
 - Important scope distinction: the Connect X portal's public material emphasizes vehicle-side ecosystem development (scenes, cockpit UI, devices, SDK/API resources). It must not be assumed to be the same backend/API used by the consumer SmartAn/智慧云控 app for remote control.
 
+
+
+## Official escalation route
+
+- Changan's published Topspace/智慧云控 privacy contact page lists customer-service hotline **951999**. This is a general customer-service route, not a verified developer API support line. If the developer portal's support community does not expose a technical contact, ask the hotline to route the inquiry to the Connect X / developer-platform team. Do not send VIN, ID photos, account passwords, SMS codes, or control PINs through an unverified channel. See [Changan published contact details](https://cdnsrc.sda.changan.com.cn/content-center-api/static/rt/1734846618881409025).
+- Ask one narrow question first: whether a privately owned 2024 third-generation CS75 PLUS 1.5T can be authorized for a third-party Android app to read vehicle status and issue remote lock/unlock commands through a documented API/SDK; if yes, request the official onboarding, model compatibility, owner-consent, and security-PIN requirements in writing.
