@@ -100,3 +100,12 @@ Do not send screenshots containing personal identifiers, QR codes, VIN, licence 
 ## Decision
 
 The likely model-family code C928 is a research clue only. No official, publicly documented third-party consumer API or verified authentication flow for this exact vehicle has been established. The safe next step is written API/partner authorization from Changan or a supported SDK/API package for this exact model; until then, SmartAnPro remains an independent UI and must not attempt undocumented remote-control calls.
+
+
+## Official developer-portal access check (2026-12-25)
+
+- Changan's official developer documentation states that first-time access to the developer portal automatically completes registration after login. The documented login options include mobile-number plus SMS verification, or QR login with the Changan Topspace app. This is a developer-portal account flow, distinct from the owner's SmartAn vehicle account. See [official registration instructions](https://open.sda.changan.com.cn/docCenter?documentId=1927538615554580482&documentNodeId=&marketCode=documentCenter).
+- The official portal lists separate developer resources for the document center, SDK downloads, API library, development tools, and developer support. Its public landing/document pages describe ecosystem and in-vehicle development capabilities, but do not expose a verified consumer cloud API contract for remote lock/unlock on the 2024 CS75 PLUS.
+- Practical next gate: the owner can sign in to the official developer portal personally, then inspect whether the API library/SDK catalog contains a vehicle-cloud service explicitly covering the CS75 PLUS model family and owner-authorized remote commands. Do not share the SMS code or portal credentials in chat. If no such service/package is listed, ask Changan developer support for written confirmation and the correct partner/owner authorization process.
+- Important scope distinction: the Connect X portal's public material emphasizes vehicle-side ecosystem development (scenes, cockpit UI, devices, SDK/API resources). It must not be assumed to be the same backend/API used by the consumer SmartAn/智慧云控 app for remote control.
+
