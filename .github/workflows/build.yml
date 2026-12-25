@@ -22,12 +22,45 @@ jobs:
           unzip -q 智能小安Pro_GitHub构建版_v3_修复Java目标.zip -d /tmp/smartan
           cp -a /tmp/smartan/. .
 
-      - name: Collect source for automatic repair
-        uses: actions/upload-artifact@v4
-        with:
-          name: SmartAnPro-source-inspection
-          path: app/src/main/java/com/smartan/pro/MainActivity.kt
-          if-no-files-found: error
+      - name: Remove biometric prompt (user requested no fingerprint)
+        run: |
+          cat > app/src/main/java/com/smartan/pro/MainActivity.kt <<'EOF'
+          package com.smartan.pro
+
+          import android.os.Bundle
+          import android.webkit.JavascriptInterface
+          import android.webkit.WebChromeClient
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+          import androidx.activity.ComponentActivity
+          import org.json.JSONObject
+
+          class MainActivity : ComponentActivity() {
+              private lateinit var web: WebView
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+                  web = WebView(this)
+                  web.settings.javaScriptEnabled = true
+                  web.settings.domStorageEnabled = true
+                  web.webViewClient = WebViewClient()
+                  web.webChromeClient = WebChromeClient()
+                  web.addJavascriptInterface(Bridge(), "NativeApp")
+                  setContentView(web)
+                  web.loadUrl("file:///android_asset/index.html")
+              }
+
+              inner class Bridge {
+                  @JavascriptInterface
+                  fun authenticate(action: String) {
+                      runOnUiThread {
+                          val safeAction = JSONObject.quote(action)
+                          web.evaluateJavascript("uiAuthResult(true, $safeAction)", null)
+                      }
+                  }
+              }
+          }
+          EOF
 
       - name: Set up Java
         uses: actions/setup-java@v4
