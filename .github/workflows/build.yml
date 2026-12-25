@@ -19,7 +19,7 @@ jobs:
       - name: Unzip Android project
         run: |
           mkdir -p /tmp/smartan
-          unzip -q 智能小安Pro_GitHub构建版_v2.zip -d /tmp/smartan
+          unzip -q 智能小安Pro_GitHub构建版_v3_修复Java目标.zip -d /tmp/smartan
           cp -a /tmp/smartan/. .
 
       - name: Set up Java
