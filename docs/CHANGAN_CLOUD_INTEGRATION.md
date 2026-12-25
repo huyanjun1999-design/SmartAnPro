@@ -77,3 +77,26 @@ A recently indexed community Changan integration page also describes model-speci
 ## Next validation target
 
 Before implementing any network client, identify the exact model/series code returned for this owner's vehicle through a legitimate, read-only session, and compare the fields with the official app. Do not assume `s301-18` applies to this vehicle.
+
+
+## Further model and account findings
+
+- The current public model summary for the 2024 third-generation CS75 PLUS identifies the series/model code as **C928** and lists 1.5T engine variants JL473ZQ7 / JL473ZQD. This is a useful candidate for cross-checking, not a confirmed code for the owner's exact VIN/trim or the code returned by Changan's cloud. Do not substitute the older community `s301-18` model package. See [CS75 model summary](https://en.wikipedia.org/wiki/Changan_CS75).
+- Changan's published "智慧云控" privacy policy says its own app account may authenticate by mobile number plus SMS code (or other supported methods), and that adding a vehicle involves VIN collection and owner identity verification to enable connected-vehicle services. This is consistent with an account-based ownership entitlement model. It does not grant SmartAnPro access to those services or document a third-party API. See [Changan 智慧云控 privacy policy](https://iov.changan.com.cn/wiki/thread/view?tid=1266007975513829376).
+- Changan's developer portal describes Connect X as an ecosystem with cloud/vehicle service capabilities, SDKs and APIs, but the public overview does not show that the user's specific CS75 PLUS can be enrolled for third-party remote lock/unlock. See [Connect X document center](https://open.sda.changan.com.cn/docCenter?documentNodeId=1930458723576033282&marketCode=documentCenter).
+
+## Owner-side comparison checklist (no secrets required)
+
+When the owner next uses the official app, compare only visible, non-secret values:
+
+1. Exact vehicle series/trim label shown in Vehicle Management (do not share VIN, plate, account phone, or ID documents).
+2. Whether the app shows a last-update timestamp for vehicle status.
+3. Which read-only values are visible (odometer, fuel/range, tyre pressure, door/lock state).
+4. Whether each value refreshes on demand or is only the last reported value.
+5. Whether remote lock/unlock requests show a pending state and a separate final vehicle result.
+
+Do not send screenshots containing personal identifiers, QR codes, VIN, licence plate, phone number, or account details. A redacted description of labels and whether a field exists is enough.
+
+## Decision
+
+The likely model-family code C928 is a research clue only. No official, publicly documented third-party consumer API or verified authentication flow for this exact vehicle has been established. The safe next step is written API/partner authorization from Changan or a supported SDK/API package for this exact model; until then, SmartAnPro remains an independent UI and must not attempt undocumented remote-control calls.
